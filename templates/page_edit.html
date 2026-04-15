@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Редактировать: {{ page.title }} · Вики{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>Редактировать: {{ page.title }}</h1>
+
+    {% if error %}
+      <p class="bad">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('page_save', slug=page.slug) }}" class="form">
+      <div class="form-group">
+        <label for="content">Содержимое</label>
+        <textarea id="content" name="content" rows="12">{{ content }}</textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Сохранить</button>
+    </form>
+
+    <p style="margin-top: 16px;">
+      <a href="{{ url_for('page_view', slug=page.slug) }}">К просмотру страницы</a>
+      ·
+      <a href="{{ url_for('page_list') }}">К списку страниц</a>
+    </p>
+  </section>
+{% endblock %}

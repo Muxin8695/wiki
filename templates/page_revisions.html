@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}История ревизий: {{ page.title }} · Вики{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>История ревизий: {{ page.title }}</h1>
+
+    {% if not revisions %}
+      <p class="muted">Для этой страницы пока нет ревизий.</p>
+    {% else %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Статус</th>
+            <th>Дата</th>
+            <th>Автор</th>
+            <th>Рецензент</th>
+            <th>Заметка</th>
+            <th>Причина отката</th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rev in revisions %}
+            <tr>
+              <td>{{ rev.id }}</td>
+              <td>{{ rev.status }}</td>
+              <td>{{ rev.created_at[:10] if rev.created_at else '' }}</td>
+              <td>{{ rev.author_username or '—' }}</td>
+              <td>{{ rev.reviewer_username or '—' }}</td>
+              <td>{{ rev.review_note or '—' }}</td>
+              <td>{{ rev.rollback_reason or '—' }}</td>
+              <td>
+                <a href="{{ url_for('revision_view', revision_id=rev.id) }}" class="btn btn-sm">Просмотр</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+
+    <p style="margin-top: 16px;">
+      <a href="{{ url_for('page_view', slug=page.slug) }}">К странице</a>
+    </p>
+  </section>
+{% endblock %}

@@ -1,0 +1,38 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Страницы · Вики{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>Страницы</h1>
+
+    <p>
+      <a href="{{ url_for('page_new') }}" class="btn btn-primary">Создать страницу</a>
+    </p>
+
+    {% if not pages %}
+      <p class="muted">Пока нет ни одной страницы.</p>
+    {% else %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Заголовок</th>
+            <th>Создана</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for page in pages %}
+            <tr>
+              <td>{{ page.id }}</td>
+              <td>
+                <a href="{{ url_for('page_view', slug=page.slug) }}">{{ page.title }}</a>
+              </td>
+              <td>{{ page.created_at[:10] if page.created_at else '' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </section>
+{% endblock %}

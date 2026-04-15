@@ -1,0 +1,31 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Новая страница · Вики{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>Новая страница</h1>
+
+    {% if error %}
+      <p class="bad">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('page_create') }}" class="form">
+      <div class="form-group">
+        <label for="title">Заголовок</label>
+        <input type="text" id="title" name="title" required />
+      </div>
+
+      <div class="form-group">
+        <label for="content">Содержимое</label>
+        <textarea id="content" name="content" rows="10"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Создать страницу</button>
+    </form>
+
+    <p style="margin-top: 16px;">
+      <a href="{{ url_for('page_list') }}">К списку страниц</a>
+    </p>
+  </section>
+{% endblock %}

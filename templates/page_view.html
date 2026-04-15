@@ -1,0 +1,61 @@
+﻿{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · Вики{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>{{ page.title }}</h1>
+
+    <p class="muted">
+      {% if page.author_username %}
+        Автор: {{ page.author_username }}<br />
+      {% endif %}
+      Создана: {{ page.created_at }}
+      {% if page.revision_created_at %}
+        · Ревизия: {{ page.revision_created_at }}
+      {% endif %}
+    </p>
+
+    <div class="wiki-content">
+      {% if page.content is not none and page.content != '' %}
+        <pre>{{ page.content }}</pre>
+      {% else %}
+        <p class="muted">Нет опубликованной версии.</p>
+      {% endif %}
+    </div>
+
+    {% if can_edit %}
+      <p><a href="{{ url_for('page_edit', slug=page.slug) }}" class="btn btn-primary">Редактировать</a></p>
+    {% elif page.is_locked and is_author_or_above() %}
+      <p class="muted">Страница заблокирована для редактирования.</p>
+    {% endif %}
+
+    {% if is_admin() %}
+      <p class="actions-cell">
+        {% if page.is_locked %}
+          <form method="post" action="{{ url_for('page_unlock', slug=page.slug) }}" class="inline-form">
+            <button type="submit" class="btn btn-sm">Разблокировать</button>
+          </form>
+        {% else %}
+          <form method="post" action="{{ url_for('page_lock', slug=page.slug) }}" class="inline-form">
+            <button type="submit" class="btn btn-sm">Заблокировать</button>
+          </form>
+        {% endif %}
+        <form method="post" action="{{ url_for('page_delete', slug=page.slug) }}" class="inline-form">
+          <button type="submit" class="btn btn-sm btn-danger"
+            onclick="return confirm('Удалить страницу и все ревизии безвозвратно?')">
+            Удалить
+          </button>
+        </form>
+      </p>
+    {% endif %}
+
+    <p style="margin-top: 16px;">
+      <a href="{{ url_for('page_revisions', slug=page.slug) }}">История</a>
+      {% if is_editor() %}
+        · <a href="{{ url_for('page_rollback_form', slug=page.slug) }}">Откат</a>
+      {% endif %}
+      · <a href="{{ url_for('page_list') }}">К списку страниц</a>
+    </p>
+  </section>
+{% endblock %}
